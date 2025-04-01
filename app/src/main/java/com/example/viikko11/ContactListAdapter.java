@@ -61,9 +61,28 @@ public class ContactListAdapter extends RecyclerView.Adapter<ContactViewHolder> 
         return contacts.size();
     }
     // Source: Stack Overflow https://stackoverflow.com/questions/66815623/sort-collection-while-iterating-through-it,
-    // Source: https://stackoverflow.com/questions/7469643/how-to-sort-alphabetically-while-ignoring-case-sensitive
     public void sortByName() {
-        contacts.sort(Comparator.comparing(Contact::getFullName, String.CASE_INSENSITIVE_ORDER));
+        ArrayList<Contact> contacts = ContactStorage.getInstance().getContacts();
+        Iterator<Contact> iterator = contacts.iterator();
+        ArrayList<Contact> sortedContacts = new ArrayList<>();
+
+        while (iterator.hasNext()) {
+            Contact contact = iterator.next();
+            boolean x = false;
+            for (int i = 0; i < sortedContacts.size(); i++) {
+                if (contact.getFirstName().compareTo(sortedContacts.get(i).getFirstName()) < 0) {
+                    sortedContacts.add(i, contact);
+                    x = true;
+                    break;
+                }
+            }
+            if (!x) {
+                sortedContacts.add(contact);
+            }
+        }
+
+        ContactStorage.getInstance().getContacts().clear();
+        ContactStorage.getInstance().getContacts().addAll(sortedContacts);
         notifyDataSetChanged();
     }
 
