@@ -23,8 +23,7 @@ public class Contact {
     }
 
     public String getFullName() {
-        String fullName = firstName + lastName;
-        return fullName;
+        return getFirstName() + " " + getLastName();
     }
 
     public String getNumber() {

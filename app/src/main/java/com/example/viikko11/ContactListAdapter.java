@@ -59,9 +59,10 @@ public class ContactListAdapter extends RecyclerView.Adapter<ContactViewHolder> 
     public int getItemCount() {
         return contacts.size();
     }
-    // Source: Stack Overflow https://stackoverflow.com/questions/66815623/sort-collection-while-iterating-through-it
+    // Source: Stack Overflow https://stackoverflow.com/questions/66815623/sort-collection-while-iterating-through-it,
+    // Source: https://stackoverflow.com/questions/7469643/how-to-sort-alphabetically-while-ignoring-case-sensitive
     public void sortByName() {
-        Collections.sort(contacts, (c1, c2) -> c1.getFullName().compareToIgnoreCase(c2.getFullName()));
+        contacts.sort(Comparator.comparing(Contact::getFullName, String.CASE_INSENSITIVE_ORDER));
         notifyDataSetChanged();
     }
 
