@@ -32,7 +32,7 @@ public class AddContactActivity extends AppCompatActivity {
             String firstName = firstNameEdit.getText().toString();
             String lastName = lastNameEdit.getText().toString();
             String number = phoneNumberEdit.getText().toString();
-            String group = personalNumber.isChecked() ? "Henkilökohtainen" : "Työ";
+            String group = personalNumber.isChecked() ?  "Työ" : "Henkilökohtainen";
 
             Contact newContact = new Contact(firstName, lastName, number, group);
             ContactStorage.getInstance().addContact(newContact);

@@ -1,6 +1,7 @@
 package com.example.viikko11;
 
 import android.content.Context;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -19,7 +20,7 @@ public class ContactListAdapter extends RecyclerView.Adapter<ContactViewHolder> 
 
     public ContactListAdapter(Context context, ArrayList<Contact> contacts) {
         this.context = context;
-        this.contacts = ContactStorage.getInstance().getContacts();
+        this.contacts = contacts;
     }
 
     // Source: week 11 source code
@@ -67,15 +68,16 @@ public class ContactListAdapter extends RecyclerView.Adapter<ContactViewHolder> 
     }
 
     // Source: Stack Overflow https://stackoverflow.com/questions/34775888/understanding-java-iterator
+    // https://stackoverflow.com/questions/5157862/sort-and-group-a-java-collection
     public void sortByGroup() {
-        ArrayList<Contact> sortedList = new ArrayList<>();
-        Iterator<Contact> iterator = contacts.iterator();
-        while (iterator.hasNext()) {
-            sortedList.add(iterator.next());
-        }
-        sortedList.sort(Comparator.comparing(Contact::getContactGroup));
-        contacts.clear();
-        contacts.addAll(sortedList);
+        Collections.sort(contacts, (c1, c2) -> {
+            if (c1.getContactGroup().equals("Työ") && !c2.getContactGroup().equals("Työ")) {
+                return -1;
+            } else if (!c1.getContactGroup().equals("Työ") && c2.getContactGroup().equals("Työ")) {
+                return 1;
+            }
+            return c1.getContactGroup().compareTo(c2.getContactGroup());
+        });
         notifyDataSetChanged();
     }
 }
